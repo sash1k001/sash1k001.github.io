@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#008080">
+  <meta name="description" content="sash1k — разработчик. C#, JavaScript, .NET, React, PostgreSQL, SQL и Docker. Личный сайт с характером Windows 95.">
+  <title>sash1k.exe — личный сайт</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23008080' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23c0c0c0' stroke='%23000' d='M3 4h26v19H3zM12 23h8v4h-8zM8 27h16v3H8z'/%3E%3Cpath fill='%23000080' d='M6 7h20v13H6z'/%3E%3Cpath stroke='%23fff' fill='none' d='m12 11-3 3 3 3m8-6 3 3-3 3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-pc" viewBox="0 0 32 32"><path fill="#000" d="M2 1h27v22H19v3h7v4H5v-4h8v-3H2z"/><path fill="#c0c0c0" d="M3 2h25v20H3zM14 22h4v5h7v2H6v-2h8z"/><path fill="#fff" d="M4 3h23v1H4v16H3V3z"/><path fill="#000080" d="M6 5h19v14H6z"/><path fill="#37c8ca" d="M7 6h17v12H7z"/><path fill="#fff" d="m13 8-4 4 4 4v-3h5v3l4-4-4-4v3h-5z"/><path fill="#808080" d="M5 20h17v1H5z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 32 32"><path fill="#000" d="M1 6h13l3 3h13v19H1z"/><path fill="#ffdf60" d="M2 7h11l3 3h13v16H2z"/><path fill="#fff1a4" d="M2 7h11v2H3v16H2z"/><path fill="#aa7900" d="M2 12h27v2H2z"/><path fill="#000" d="M6 13h26l-5 15H1z"/><path fill="#ffd13d" d="M7 14h23l-4 12H3z"/><path fill="#fff1a4" d="M7 14h23v1H8L4 26H3z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 32 32"><path fill="#000" d="M6 1h16l6 6v24H6z"/><path fill="#fff" d="M7 2h14v7h6v21H7z"/><path fill="#c0c0c0" d="m22 2 5 5h-5zM8 28h18v2H8z"/><path fill="#000080" d="M10 12h14v2H10zm0 5h14v2H10zm0 5h10v2H10z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 32 32"><path fill="#000" d="M1 7h30v21H1z"/><path fill="#fffbe4" d="M2 8h28v19H2z"/><path stroke="#867d51" fill="none" d="m2 8 14 11L30 8M2 27l11-10m17 10L19 17"/><path fill="#000080" d="M23 11h5v5h-5z"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 32 32"><path stroke="#d8d8d8" stroke-width="2" d="M7 0v32M13 0v32M19 0v32M25 0v32M0 7h32M0 13h32M0 19h32M0 25h32"/><path stroke="#000" fill="#17874c" d="M4 4h24v24H4z"/><path stroke="#ddd" fill="#303030" d="M9 9h14v14H9z"/><path fill="#72e6a5" d="M6 6h2v2H6zm18 18h2v2h-2z"/></symbol>
+    <symbol id="i-win" viewBox="0 0 24 24"><path fill="#000" d="M2 4 11 2v9H2zm11-2 9 2v7h-9zM2 13h9v9l-9-2zm11 0h9v7l-9 2z"/><path fill="#f75b39" d="m3 5 7-2v7H3z"/><path fill="#7dc64a" d="m14 3 7 2v5h-7z"/><path fill="#329ae7" d="M3 14h7v7l-7-2z"/><path fill="#ffcf36" d="M14 14h7v5l-7 2z"/></symbol>
+  </svg>
+
+  <div class="desktop-meta" aria-hidden="true"><span>PERSONAL COMPUTER / PERSONAL WEBSITE</span><span>sash1k · desktop edition</span></div>
+  <nav class="desktop-shortcuts" aria-label="Ярлыки рабочего стола">
+    <button class="shortcut" data-go="home"><svg><use href="#i-pc"/></svg><span>Мой компьютер</span></button>
+    <button class="shortcut" data-go="about"><svg><use href="#i-note"/></svg><span>Обо мне.txt</span></button>
+    <button class="shortcut" data-go="stack"><svg><use href="#i-folder"/></svg><span>Мой стек</span></button>
+    <button class="shortcut" data-go="contact"><svg><use href="#i-mail"/></svg><span>Контакты</span></button>
+  </nav>
+
+  <main class="window main-window" id="portfolio" aria-label="Личный сайт sash1k">
+    <header class="titlebar" id="main-titlebar">
+      <div class="window-name"><svg class="tiny-icon"><use href="#i-pc"/></svg><span>sash1k.exe — личный сайт</span></div>
+      <div class="window-controls">
+        <button class="win-control minimize" id="minimize" aria-label="Свернуть окно">_</button>
+        <button class="win-control maximize" id="maximize" aria-label="Развернуть окно"><span></span></button>
+        <button class="win-control close" id="close-window" aria-label="Закрыть окно">×</button>
+      </div>
+    </header>
+    <div class="menubar"><button data-go="home"><u>Ф</u>айл</button><button data-go="about"><u>О</u>бо мне</button><button data-go="stack"><u>С</u>тек</button><button id="help"><u>С</u>правка</button><span>Сделано с характером.</span></div>
+    <div class="addressbar"><span>Адрес</span><div class="address-field"><svg class="tiny-icon"><use href="#i-folder"/></svg><span>C:\Users\sash1k\portfolio</span></div><span class="address-end" aria-hidden="true">▾</span></div>
+    <nav class="page-nav" aria-label="Разделы сайта"><a class="active" href="#home">Главная</a><a href="#about">Обо мне</a><a href="#stack">Технологии</a><a href="#contact">Связь</a><span class="nav-note">welcome to my corner of the internet</span></nav>
+
+    <div class="page-content">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="small-square"></span> РАЗРАБОТЧИК / ЧЕЛОВЕК ЗА НИКОМ</div>
+          <h1 id="hero-title">Привет,<br>я <span>sash1k<span class="text-cursor" aria-hidden="true">_</span></span></h1>
+          <p class="hero-description">От логики на сервере до деталей в браузере.<br>Мой язык — код. Моя эстетика — немного 95-й.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#stack"><svg class="small-icon"><use href="#i-folder"/></svg>Посмотреть стек</a><a class="button" href="#about">Познакомимся</a></div>
+          <div class="hero-footnote"><span class="pixel-spark" aria-hidden="true">✳</span> Старый добрый интерфейс. Свежий взгляд.</div>
+        </div>
+        <div class="hero-art">
+          <div class="window profile-window">
+            <div class="titlebar"><span>sash1k.sys</span><span class="profile-counter">[ 01 ]</span></div>
+            <div class="profile-art">
+              <span class="art-plus plus-one" aria-hidden="true">+</span><span class="art-plus plus-two" aria-hidden="true">+</span>
+              <svg class="pixel-computer" viewBox="0 0 240 210" role="img" aria-label="Пиксельный компьютер с кодом" shape-rendering="crispEdges">
+                <path fill="#c5c5b9" d="M29 185h187v9H29z"/>
+                <path fill="#111" d="M34 14h169v125h-63v17h29v12H67v-12h30v-17H34z"/>
+                <path fill="#bfbfbf" d="M38 18h161v117H38zM102 139h33v20h30v5H72v-5h30z"/>
+                <path fill="#fff" d="M38 18h161v5H43v112h-5zM102 139h5v20h-5zM72 159h93v5H72z"/>
+                <path fill="#808080" d="M194 23h5v112H43v-5h151zM130 139h5v20h-5z"/>
+                <path fill="#111" d="M49 28h139v91H49z"/>
+                <path fill="#000080" d="M54 33h129v81H54z"/>
+                <path fill="#003c9c" d="M54 33h129v5H59v76h-5z"/>
+                <path fill="#f4f4ed" d="m88 56-19 18 19 18v-9l-10-9 10-9zm60 0 19 18-19 18v-9l10-9-10-9z"/>
+                <path fill="#63dcd6" d="M125 49h8l-23 48h-8z"/>
+                <path fill="#808080" d="M53 123h52v3H53z"/><path fill="#00a86b" d="M178 123h5v4h-5z"/>
+                <path fill="#111" d="M43 174h151l17 24H25z"/><path fill="#bfbfbf" d="M46 178h144l12 16H34z"/><path fill="#fff" d="M46 178h144l3 4H44z"/>
+                <path fill="#747474" d="M48 184h8v3h-8zm13 0h8v3h-8zm13 0h8v3h-8zm13 0h8v3h-8zm13 0h8v3h-8zm13 0h8v3h-8zm13 0h8v3h-8zm13 0h8v3h-8zm13 0h8v3h-8zm13 0h17v3h-17zM44 190h13v3H44zm18 0h14v3H62zm19 0h61v3H81zm66 0h14v3h-14zm19 0h24v3h-24z"/>
+                <path fill="#111" d="M216 168h12v24h-17v-17h5z"/><path fill="#c0c0c0" d="M217 171h8v18h-11v-12h3z"/><path fill="#fff" d="M217 171h3v8h-3z"/><path fill="none" stroke="#111" stroke-width="3" d="M222 168v-8h-18v-16"/>
+              </svg>
+              <div class="profile-caption">sash1k<span>developer.exe</span></div>
+            </div>
+            <div class="profile-status"><span>Система: любопытство</span><span>✓ OK</span></div>
+          </div>
+          <div class="terminal-window window"><div class="terminal-heading"><span>C:\WINDOWS\COMMAND.COM</span><span>_</span></div><div class="terminal-body"><span class="terminal-dim">C:\sash1k&gt;</span> whoami<br><span class="terminal-output">developer. builder. human.</span><br><span class="terminal-dim">C:\sash1k&gt;</span> <span class="terminal-cursor" aria-hidden="true">█</span></div></div>
+        </div>
+      </section>
+
+      <div class="tech-ribbon" aria-label="Мои технологии"><span>C#</span><i>✦</i><span>.NET</span><i>✦</i><span>JAVASCRIPT</span><i>✦</i><span>REACT</span><i>✦</i><span>POSTGRESQL</span><i>✦</i><span>SQL</span><i>✦</i><span>DOCKER</span></div>
+
+      <section class="about-section section" id="about" aria-labelledby="about-title">
+        <div class="section-caption"><svg class="small-icon"><use href="#i-note"/></svg><span>НЕМНОГО ОБО МНЕ</span><span class="file-meta">README.TXT</span></div>
+        <div class="about-grid"><div><h2 id="about-title">Между логикой<br>и интерфейсом.</h2><p>Я sash1k. Занимался разработкой на C# и JavaScript: работал с .NET, собирал интерфейсы на React, использовал PostgreSQL, SQL и Docker.</p><p class="muted">Мне близок веб, где всё связано: данные, сервер и то, что человек видит на экране. Здесь — немного обо мне и инструментах, с которыми я работал.</p></div>
+          <div class="window readme-window"><div class="readme-title"><svg class="tiny-icon"><use href="#i-note"/></svg>about_me.txt — Блокнот</div><div class="readme-body"><p><span class="line-number">01</span><span class="code-comment">// коротко о главном</span></p><p><span class="line-number">02</span>nickname = <b>"sash1k"</b>;</p><p><span class="line-number">03</span></p><p><span class="line-number">04</span><b>backend</b> &nbsp;C# + .NET</p><p><span class="line-number">05</span><b>frontend</b> JS + React</p><p><span class="line-number">06</span><b>database</b> PostgreSQL</p><p><span class="line-number">07</span><b>tools</b> &nbsp; Docker + SQL</p><p><span class="line-number">08</span></p><p><span class="line-number">09</span><span class="code-comment">// продолжение следует_</span></p></div><div class="readme-status">Обычный текст<span>UTF-8</span></div></div>
+        </div>
+      </section>
+
+      <section class="stack-section section" id="stack" aria-labelledby="stack-title">
+        <div class="section-caption"><svg class="small-icon"><use href="#i-folder"/></svg><span>ИНСТРУМЕНТЫ В МОЕЙ ПАПКЕ</span><span class="file-meta">7 ОБЪЕКТОВ</span></div>
+        <div class="section-title-row"><h2 id="stack-title">Мой рабочий стек.</h2><span class="stack-hint">Выбери файл, чтобы узнать больше.</span></div>
+        <div class="window explorer"><div class="titlebar"><div class="window-name"><svg class="tiny-icon"><use href="#i-folder"/></svg>C:\sash1k\skills</div><span>▤</span></div>
+          <div class="filter-bar" aria-label="Фильтр технологий"><button class="filter active" data-filter="all" aria-pressed="true">Все файлы</button><button class="filter" data-filter="backend" aria-pressed="false">Backend</button><button class="filter" data-filter="frontend" aria-pressed="false">Frontend</button><button class="filter" data-filter="data" aria-pressed="false">Данные и инструменты</button></div>
+          <div class="tech-grid" id="tech-grid">
+            <button class="tech-file" data-tech="csharp" data-category="backend"><span class="tech-logo logo-csharp">C<span>#</span></span><strong>C#</strong><span>Язык разработки</span><small>.cs</small></button>
+            <button class="tech-file" data-tech="dotnet" data-category="backend"><span class="tech-logo logo-dotnet">.NET</span><strong>.NET</strong><span>Серверная часть</span><small>.dll</small></button>
+            <button class="tech-file" data-tech="javascript" data-category="frontend"><span class="tech-logo logo-js">JS</span><strong>JavaScript</strong><span>Логика в браузере</span><small>.js</small></button>
+            <button class="tech-file" data-tech="react" data-category="frontend"><span class="tech-logo logo-react"><svg viewBox="-12 -11 24 22" fill="none" stroke="currentColor" stroke-width="1"><ellipse rx="11" ry="4.3"/><ellipse rx="11" ry="4.3" transform="rotate(60)"/><ellipse rx="11" ry="4.3" transform="rotate(120)"/><circle r="1.7" fill="currentColor" stroke="none"/></svg></span><strong>React</strong><span>Интерфейсы</span><small>.jsx</small></button>
+            <button class="tech-file" data-tech="postgres" data-category="data"><span class="tech-logo logo-pg">P<span>SQL</span></span><strong>PostgreSQL</strong><span>Базы данных</span><small>.db</small></button>
+            <button class="tech-file" data-tech="sql" data-category="data"><span class="tech-logo logo-sql"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3"><path fill="#e0e8e9" d="M9 13h38v29c0 12-38 12-38 0z"/><ellipse cx="28" cy="13" rx="19" ry="8" fill="#fff"/><path d="M9 27c0 12 38 12 38 0M9 38c0 12 38 12 38 0"/></svg></span><strong>SQL</strong><span>Запросы к данным</span><small>.sql</small></button>
+            <button class="tech-file" data-tech="docker" data-category="data"><span class="tech-logo logo-docker"><svg viewBox="0 0 64 52" fill="currentColor"><path d="M3 25h45c4 0 7-2 9-5l6 3c-1 5-5 9-11 10-4 11-14 17-27 16C12 48 5 41 3 25zM9 15h9v8H9zm11 0h9v8h-9zm11 0h9v8h-9zM20 5h9v8h-9zm11 0h9v8h-9zm0-10h9v8h-9z"/><circle cx="13" cy="32" r="1.5" fill="#fff"/></svg></span><strong>Docker</strong><span>Контейнеризация</span><small>.yml</small></button>
+          </div><div class="explorer-status"><span id="file-count">7 объектов</span><span>Опыт, без полосок «навык на 99%».</span></div>
+        </div>
+      </section>
+
+      <section class="contact-section section" id="contact" aria-labelledby="contact-title"><div class="contact-copy"><div class="eyebrow">СЛЕДУЮЩАЯ ОСТАНОВКА — ЗНАКОМСТВО</div><h2 id="contact-title">На связи,<br><span>sash1k.</span></h2><p>Один никнейм. Много строк кода.<br>Сохрани, чтобы не потерять.</p></div><div class="contact-card"><svg class="contact-icon"><use href="#i-mail"/></svg><span class="contact-label">МОЙ НИКНЕЙМ</span><strong>@sash1k</strong><button class="button" id="copy-nickname"><span aria-hidden="true">▣</span> Скопировать ник</button><span class="copy-feedback" id="copy-feedback" role="status">До встречи по ту сторону экрана.</span></div></section>
+      <footer class="page-footer"><span>© <span id="year">2026</span> sash1k</span><span>Лучше всего смотрится с любопытством.</span><a href="#home">Вернуться наверх</a></footer>
+    </div>
+    <div class="window-status"><span><svg class="tiny-icon"><use href="#i-pc"/></svg>Готово</span><span>Мой маленький уголок интернета</span><span class="resize-grip" aria-hidden="true">◢</span></div>
+  </main>
+
+  <div class="desktop-empty" id="desktop-empty" hidden><svg><use href="#i-pc"/></svg><p>Окно закрыто. Знакомство продолжается.</p><button class="button" id="reopen">Открыть sash1k.exe</button></div>
+  <div class="start-menu window" id="start-menu" hidden><div class="start-side">sash1k<span>95</span></div><div class="start-items"><strong>Добро пожаловать.</strong><button data-go="home"><svg><use href="#i-pc"/></svg>Главная</button><button data-go="about"><svg><use href="#i-note"/></svg>Обо мне</button><button data-go="stack"><svg><use href="#i-folder"/></svg>Мой стек</button><button data-go="contact"><svg><use href="#i-mail"/></svg>Связь</button><div class="start-divider"></div><button id="start-help"><svg><use href="#i-win"/></svg>О сайте</button></div></div>
+  <footer class="taskbar"><button class="button start-button" id="start-button" aria-expanded="false" aria-controls="start-menu"><svg class="small-icon"><use href="#i-win"/></svg><b>Пуск</b></button><div class="taskbar-divider"></div><button class="task-button is-active" id="task-button"><svg class="tiny-icon"><use href="#i-pc"/></svg><span>sash1k.exe</span></button><div class="taskbar-tray"><span class="tray-sound" aria-hidden="true">◖))</span><span>RU</span><time id="clock">00:00</time></div></footer>
+
+  <dialog class="window info-dialog" id="info-dialog" aria-labelledby="dialog-title"><div class="titlebar"><span id="dialog-title">Свойства</span><button class="win-control" id="dialog-close" aria-label="Закрыть диалог">×</button></div><div class="dialog-content"><div class="dialog-symbol" id="dialog-symbol" aria-hidden="true">i</div><div><h2 id="dialog-heading"></h2><p id="dialog-description"></p><span class="dialog-tag" id="dialog-tag"></span></div></div><div class="dialog-actions"><button class="button" id="dialog-ok">OK</button></div></dialog>
+</body>
+</html>
