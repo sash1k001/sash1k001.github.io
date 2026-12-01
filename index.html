@@ -25,6 +25,7 @@
     <button class="shortcut" data-go="home"><svg><use href="#i-pc"/></svg><span>Мой компьютер</span></button>
     <button class="shortcut" data-go="about"><svg><use href="#i-note"/></svg><span>Обо мне.txt</span></button>
     <button class="shortcut" data-go="stack"><svg><use href="#i-folder"/></svg><span>Мой стек</span></button>
+    <button class="shortcut" data-go="works"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>Мои работы</span></button>
     <button class="shortcut" data-go="contact"><svg><use href="#i-mail"/></svg><span>Контакты</span></button>
   </nav>
 
@@ -39,7 +40,14 @@
     </header>
     <div class="menubar"><button data-go="home"><u>Ф</u>айл</button><button data-go="about"><u>О</u>бо мне</button><button data-go="stack"><u>С</u>тек</button><button id="help"><u>С</u>правка</button><span>Сделано с характером.</span></div>
     <div class="addressbar"><span>Адрес</span><div class="address-field"><svg class="tiny-icon"><use href="#i-folder"/></svg><span>C:\Users\sash1k\portfolio</span></div><span class="address-end" aria-hidden="true">▾</span></div>
-    <nav class="page-nav" aria-label="Разделы сайта"><a class="active" href="#home">Главная</a><a href="#about">Обо мне</a><a href="#stack">Технологии</a><a href="#contact">Связь</a><span class="nav-note">welcome to my corner of the internet</span></nav>
+    <nav class="page-nav" aria-label="Разделы сайта">
+      <a class="active" href="#home">Главная</a>
+      <a href="#about">Обо мне</a>
+      <a href="#stack">Технологии</a>
+      <a href="#works">Мои работы</a>
+      <a href="#contact">Связь</a>
+      <span class="nav-note">welcome to my corner of the internet</span>
+    </nav>
 
     <div class="page-content">
       <section class="hero" id="home" aria-labelledby="hero-title">
@@ -105,6 +113,26 @@
         </div>
       </section>
 
+      <section class="works-section section" id="works" aria-labelledby="works-title">
+        <h2 id="works-title">Мои работы</h2>
+        <div class="window works-window">
+          <div class="titlebar">
+            <div class="window-name"><svg class="tiny-icon" aria-hidden="true"><use href="#i-folder"/></svg>C:\sash1k\works</div>
+          </div>
+          <article class="work-card" aria-labelledby="shop-co-title">
+            <div class="work-icon" aria-hidden="true"><svg><use href="#i-pc"/></svg></div>
+            <div>
+              <h3 id="shop-co-title">SHOP.CO</h3>
+              <p>Демонстрационный интернет-магазин одежды по макету Figma. Можно искать и фильтровать товары, выбирать цвет и размер, добавлять покупки в корзину.</p>
+              <div class="work-actions">
+                <a class="button button-primary" href="works/shop-co/">Открыть демо</a>
+                <a class="button" href="https://github.com/sash1k001/shop-co">Код на GitHub</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section class="contact-section section" id="contact" aria-labelledby="contact-title"><div class="contact-copy"><div class="eyebrow">СЛЕДУЮЩАЯ ОСТАНОВКА — ЗНАКОМСТВО</div><h2 id="contact-title">На связи,<br><span>sash1k.</span></h2><p>Один никнейм. Много строк кода.<br>Сохрани, чтобы не потерять.</p></div><div class="contact-card"><svg class="contact-icon"><use href="#i-mail"/></svg><span class="contact-label">МОЙ НИКНЕЙМ</span><strong>@sash1k</strong><button class="button" id="copy-nickname"><span aria-hidden="true">▣</span> Скопировать ник</button><span class="copy-feedback" id="copy-feedback" role="status">До встречи по ту сторону экрана.</span></div></section>
       <footer class="page-footer"><span>© <span id="year">2026</span> sash1k</span><span>Лучше всего смотрится с любопытством.</span><a href="#home">Вернуться наверх</a></footer>
     </div>
@@ -112,7 +140,19 @@
   </main>
 
   <div class="desktop-empty" id="desktop-empty" hidden><svg><use href="#i-pc"/></svg><p>Окно закрыто. Знакомство продолжается.</p><button class="button" id="reopen">Открыть sash1k.exe</button></div>
-  <div class="start-menu window" id="start-menu" hidden><div class="start-side">sash1k<span>95</span></div><div class="start-items"><strong>Добро пожаловать.</strong><button data-go="home"><svg><use href="#i-pc"/></svg>Главная</button><button data-go="about"><svg><use href="#i-note"/></svg>Обо мне</button><button data-go="stack"><svg><use href="#i-folder"/></svg>Мой стек</button><button data-go="contact"><svg><use href="#i-mail"/></svg>Связь</button><div class="start-divider"></div><button id="start-help"><svg><use href="#i-win"/></svg>О сайте</button></div></div>
+  <div class="start-menu window" id="start-menu" hidden>
+    <div class="start-side">sash1k<span>95</span></div>
+    <div class="start-items">
+      <strong>Добро пожаловать.</strong>
+      <button data-go="home"><svg><use href="#i-pc"/></svg>Главная</button>
+      <button data-go="about"><svg><use href="#i-note"/></svg>Обо мне</button>
+      <button data-go="stack"><svg><use href="#i-folder"/></svg>Мой стек</button>
+      <button data-go="works"><svg aria-hidden="true"><use href="#i-folder"/></svg>Мои работы</button>
+      <button data-go="contact"><svg><use href="#i-mail"/></svg>Связь</button>
+      <div class="start-divider"></div>
+      <button id="start-help"><svg><use href="#i-win"/></svg>О сайте</button>
+    </div>
+  </div>
   <footer class="taskbar"><button class="button start-button" id="start-button" aria-expanded="false" aria-controls="start-menu"><svg class="small-icon"><use href="#i-win"/></svg><b>Пуск</b></button><div class="taskbar-divider"></div><button class="task-button is-active" id="task-button"><svg class="tiny-icon"><use href="#i-pc"/></svg><span>sash1k.exe</span></button><div class="taskbar-tray"><span class="tray-sound" aria-hidden="true">◖))</span><span>RU</span><time id="clock">00:00</time></div></footer>
 
   <dialog class="window info-dialog" id="info-dialog" aria-labelledby="dialog-title"><div class="titlebar"><span id="dialog-title">Свойства</span><button class="win-control" id="dialog-close" aria-label="Закрыть диалог">×</button></div><div class="dialog-content"><div class="dialog-symbol" id="dialog-symbol" aria-hidden="true">i</div><div><h2 id="dialog-heading"></h2><p id="dialog-description"></p><span class="dialog-tag" id="dialog-tag"></span></div></div><div class="dialog-actions"><button class="button" id="dialog-ok">OK</button></div></dialog>

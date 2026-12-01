@@ -8,3 +8,89 @@
 .hero-description,.about-grid p,.about-grid .muted{font-size:16px}.eyebrow,.hero-copy .eyebrow,.section-caption,.file-meta,.hero-footnote,.stack-hint,.nav-note,.profile-caption span,.profile-status,.terminal-heading,.terminal-body,.readme-title,.readme-status,.contact-section .eyebrow,.contact-label,.copy-feedback,.page-footer,.window-status,.window-status>span:nth-child(2),.explorer-status,.tech-file>span:not(.tech-logo),.tech-file small,.desktop-meta,.dialog-tag{font-size:12px}.tech-file strong,.filter,.contact-card .button,.hero-actions .button{font-size:14px}.page-footer{flex-wrap:wrap}.readme-body{overflow-x:auto}.tech-grid{row-gap:14px}.hero-copy .eyebrow{line-height:1.6}.hero-footnote{line-height:1.6}.contact-section .eyebrow{line-height:1.6}.terminal-body{font-size:11px}.profile-status{font-size:11px}
 @media(max-width:590px){.hero-actions{gap:8px}.hero-actions .button{font-size:12px;padding:11px 10px}.desktop-meta{font-size:10px}.window-status>span:nth-child(2){font-size:10px}.contact-section .eyebrow{font-size:11px}.hero-copy .eyebrow{font-size:11px}.section-caption{font-size:11px}.file-meta{font-size:10px}.hero-art{margin-top:0}.hero-description{line-height:1.7}.readme-body p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.text-cursor,.terminal-cursor{animation:none}*{transition:none!important}}
+
+.works-section {
+  border-top: 1px dashed #b8b8ac;
+}
+
+.works-section h2 {
+  margin-bottom: 24px;
+}
+
+.works-window .titlebar {
+  font-family: 'Courier New', monospace;
+}
+
+.work-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  margin-top: 4px;
+  padding: 24px;
+  background: #fff;
+  box-shadow: var(--inset);
+}
+
+.work-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  background: #e8e8df;
+  box-shadow: var(--inset);
+}
+
+.work-icon svg {
+  width: 42px;
+  height: 42px;
+}
+
+.work-card h3 {
+  margin: 0 0 8px;
+  color: var(--navy);
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.work-card p {
+  max-width: 62ch;
+  color: #4b4b45;
+}
+
+.work-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.desktop-shortcuts {
+  bottom: 56px;
+  align-content: start;
+  overflow: auto;
+}
+
+@media (max-width: 590px) {
+  .page-nav {
+    flex-wrap: wrap;
+    gap: 0 8px;
+    padding-inline: 8px;
+  }
+
+  .work-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .work-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .work-icon svg {
+    width: 32px;
+    height: 32px;
+  }
+}
