@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crema Lab — эспрессо-станция</title>
+  <meta name="description" content="Браузерный тренажёр бариста. Подготовь холдер, настрой помол и приготовь двойной эспрессо.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="equipment.css">
+  <script defer src="engine.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <div class="brand"><i class="bean-mark" aria-hidden="true"></i><span>Crema Lab</span></div>
+      <span class="top-caption">Тренажёр бариста</span>
+    </div>
+  </header>
+
+  <main class="shell workbench">
+    <div class="intro">
+      <div class="intro-title">
+        <h1>Эспрессо-станция</h1>
+        <p>Двойной эспрессо <span aria-hidden="true">·</span> 18 г кофе → 36–38 г в чашке</p>
+      </div>
+      <section class="climate" aria-label="Микроклимат в кофейне">
+        <div class="climate-description">
+          <span class="label">Микроклимат</span>
+          <strong id="climate-name" aria-live="polite">Условия в кофейне</strong>
+        </div>
+        <div class="climate-reading"><strong id="temperature">—</strong><span>Воздух</span></div>
+        <div class="climate-reading"><strong id="humidity">—</strong><span>Влажность</span></div>
+        <button id="change-climate" class="button weather-button" type="button">Сменить окружение</button>
+      </section>
+    </div>
+
+    <aside class="shot-report" id="shot-report" aria-live="polite" aria-atomic="true" data-tone="neutral">
+      <span class="report-icon" aria-hidden="true"><i></i></span>
+      <div><h2 id="shot-title">Сними холдер</h2><p id="shot-notes">Нажми на ручку холдера под группой кофемашины, чтобы подготовить его к помолу.</p></div>
+    </aside>
+
+    <div class="counter">
+      <div class="counter-scene">
+        <div class="countertop" aria-hidden="true"></div>
+        <section class="station machine-station" aria-labelledby="machine-title">
+          <header class="station-heading">
+            <h2 id="machine-title">Кофемашина</h2>
+            <span id="machine-status" class="device-status">Холдер установлен</span>
+          </header>
+          <div class="device-stage machine-stage">
+            <div class="machine-photo" id="machine-photo">
+              <div class="machine-panel">
+                <button type="button" class="machine-key" id="brew" aria-label="Приготовить эспрессо" disabled><span class="key-cup" aria-hidden="true"></span></button>
+              </div>
+              <button type="button" id="machine-holder" class="portafilter machine-holder" aria-label="Снять холдер с кофемашины" title="Снять холдер">
+                <span class="basket" aria-hidden="true"></span><span class="spouts" aria-hidden="true"></span><span class="handle" aria-hidden="true"></span>
+              </button>
+              <div id="espresso-stream" aria-hidden="true">
+                <span class="coffee-stream coffee-stream-left"></span>
+                <span class="coffee-stream coffee-stream-right"></span>
+                <span class="rinse-stream"></span>
+              </div>
+              <div id="espresso-cup" class="espresso-cup" aria-hidden="true" hidden><span class="cup-coffee"></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="station grinder-station" aria-labelledby="grinder-title">
+          <header class="station-heading">
+            <h2 id="grinder-title">Кофемолка</h2>
+            <span id="grinder-status" class="device-status">Ждёт холдер</span>
+          </header>
+          <div class="device-stage grinder-stage">
+            <div class="grinder-photo" id="grinder-photo">
+              <div class="hopper-window" aria-hidden="true"><div id="hopper-fill" class="hopper-fill"></div></div>
+              <button type="button" class="hopper-button" id="hopper-button" aria-label="Засыпать зерно в бункер" title="Засыпать зерно"><span>Засыпать зерно</span></button>
+              <span class="dial-marker" aria-hidden="true"></span>
+              <input id="grind-ring" class="grind-ring" type="range" min="1" max="12" step="0.1" value="5.5" aria-label="Кольцо помола от мелкого к крупному" title="Повернуть кольцо помола">
+              <div class="grinder-display" id="grinder-display" aria-label="Экран кофемолки">
+                <div class="display-timer">
+                  <button id="timer-down" type="button" title="Уменьшить время помола" aria-label="Уменьшить время помола">−</button>
+                  <output id="timer-value">8,0 с</output>
+                  <button id="timer-up" type="button" title="Увеличить время помола" aria-label="Увеличить время помола">+</button>
+                </div>
+                <div class="display-actions">
+                  <button type="button" id="auto-grind" title="Смолоть двойную дозу" aria-label="Смолоть двойную дозу">Двойной</button>
+                  <button type="button" id="manual-grind" title="Ручной помол" aria-label="Ручной помол">Ручной</button>
+                </div>
+              </div>
+              <div class="grounds-stream" aria-hidden="true"></div>
+              <button type="button" id="grinder-holder" class="portafilter grinder-holder" aria-label="Переставить холдер в кофемашину" title="Переставить холдер в кофемашину" hidden>
+                <span class="basket" aria-hidden="true"></span><span class="spouts" aria-hidden="true"></span><span class="handle" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div class="prep-area" id="prep-area" data-phase="idle">
+          <div class="prep-scene">
+            <div class="prep-holder" aria-hidden="true"><span></span></div>
+            <div class="coffee-puck" aria-hidden="true"></div>
+            <div class="wipe-cloth" aria-hidden="true"></div>
+            <button type="button" id="discard" class="knock-tool" aria-label="Выбить кофе из холдера" title="Выбить кофе из холдера" disabled><span class="tool-label">Нок-бокс</span></button>
+            <button type="button" id="tamp" class="tamper-tool" aria-label="Утрамбовать кофе темпером" title="Утрамбовать кофе" disabled><span class="tool-label">Темпер</span></button>
+          </div>
+          <span class="prep-status" id="prep-status">Подготовка холдера</span>
+        </div>
+      </div>
+      <div class="counter-readouts">
+        <div class="station-controls machine-readouts">
+          <div class="machine-reading"><span class="label">В чашке</span><strong id="shot-weight">0,0 г</strong></div>
+          <div class="machine-reading"><span class="label">Пролив</span><strong id="shot-time">0,0 с</strong></div>
+          <div class="shot-goal"><span>Цель — 36–38 г / 23 с</span><div class="shot-meter" aria-hidden="true"><span id="shot-progress"></span></div></div>
+        </div>
+        <div class="station-controls grinder-readouts">
+          <label class="bean-field"><span class="label">Партия зерна</span><select id="bean"></select></label>
+          <div class="grinder-reading"><span class="label">Бункер</span><strong id="hopper-mass">54,0 г</strong></div>
+          <div class="grinder-reading"><span class="label">В холдере</span><strong id="dose-value">0,0 г</strong></div>
+          <div class="grinder-reading"><span class="label">Помол</span><output id="grind-value" for="grind-ring">5,5</output></div>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="noscript">Включи JavaScript в браузере, чтобы пользоваться кофемолкой и кофемашиной.</p></noscript>
+  </main>
+</body>
+</html>
